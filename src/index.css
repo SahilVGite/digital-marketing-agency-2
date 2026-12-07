@@ -108,3 +108,5 @@ input[type='range'].slider::-moz-range-thumb {
   border: 5px solid var(--color-ink);
   cursor: grab;
 }
+
+#nl-badge-frame{display: none;}
