@@ -1,1 +1,110 @@
 @import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0c0b10;
+  --color-ink-2: #16141f;
+  --color-paper: #f3efe6;
+  --color-lime: #d4ff3f;
+  --color-violet: #7b5cff;
+  --color-coral: #ff6b4a;
+}
+
+@layer base {
+  body {
+    @apply bg-ink font-sans text-paper antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-lime text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-violet;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility text-mega {
+  font-size: clamp(3rem, 10vw, 10rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+@utility text-title {
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--stroke, var(--color-paper));
+}
+
+/* SplitText line masks would otherwise clip descenders */
+.split-line-mask {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/* Film grain over the whole page */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+input[type='range'].slider {
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(
+    to right,
+    var(--color-violet) var(--fill, 50%),
+    rgb(127 127 127 / 0.25) var(--fill, 50%)
+  );
+}
+
+input[type='range'].slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-lime);
+  border: 5px solid var(--color-ink);
+  cursor: grab;
+}
+
+input[type='range'].slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-lime);
+  border: 5px solid var(--color-ink);
+  cursor: grab;
+}
